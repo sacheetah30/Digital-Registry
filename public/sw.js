@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ghana-registry-v1';
+const CACHE_NAME = 'nepal-registry-v1';
 const urlsToCache = [
   '/',
   '/style.css',

@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: ghana-registry
+    name: nepal-registry
     runtime: node
     plan: free
     buildCommand: npm install

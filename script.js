@@ -18,7 +18,7 @@ function showSection(sectionName) {
 
 // Initialize when page loads
 document.addEventListener('DOMContentLoaded', function() {
-    console.log('Ghana Registry System loaded');
+    console.log('Nepal Registry System loaded');
     
     // Set up form submissions
     setupFormSubmissions();
@@ -778,62 +778,65 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Enhanced Real-time Validation
 function setupEnhancedValidation() {
-    // Ghana Card validation
-    document.querySelectorAll('input[name*="national_id"]').forEach(input => {
-        input.addEventListener('blur', function() {
-            validateGhanaCard(this);
-        });
+  // Nepal Citizenship validation (inputs containing "national_id")
+  document.querySelectorAll('input[name*="national_id"]').forEach(input => {
+    input.addEventListener('blur', function() {
+      validateNepalCitizenship(this);
     });
+  });
 
-    // Phone validation
-    document.querySelectorAll('input[type="tel"]').forEach(input => {
-        input.addEventListener('blur', function() {
-            validatePhone(this);
-        });
+  // Phone validation
+  document.querySelectorAll('input[type="tel"]').forEach(input => {
+    input.addEventListener('blur', function() {
+      validatePhone(this);
     });
+  });
 
-    // Date validation
-    document.querySelectorAll('input[type="date"]').forEach(input => {
-        input.addEventListener('change', function() {
-            validateDate(this);
-        });
+  // Date validation
+  document.querySelectorAll('input[type="date"]').forEach(input => {
+    input.addEventListener('change', function() {
+      validateDate(this);
     });
+  });
 
-    // Required field validation
-    document.querySelectorAll('[required]').forEach(input => {
-        input.addEventListener('blur', function() {
-            validateRequired(this);
-        });
+  // Required field validation
+  document.querySelectorAll('[required]').forEach(input => {
+    input.addEventListener('blur', function() {
+      validateRequired(this);
     });
+  });
 }
 
 // Enhanced validation functions
-function validateGhanaCard(input) {
-    const value = input.value.trim();
-    if (!value) {
-        clearValidation(input);
-        return true;
-    }
-    
-    const ghanaCardRegex = /^GHA-[A-Z]{3}-\d{4}-[A-Z]$/;
-    const isValid = ghanaCardRegex.test(value);
-    
-    showValidation(input, isValid, 'Format: GHA-XXX-0000-X (e.g., GHA-ABC-1234-D)');
-    return isValid;
+function validateNepalCitizenship(input) {
+  const value = input.value.trim();
+  if (!value) {
+    clearValidation(input);
+    return true;
+  }
+
+  // Pattern like 01-01-00123 or 12-34-56789
+  const citizenRegex = /^\d{2}-\d{2}-\d{3,5}$/;
+  const isValid = citizenRegex.test(value);
+
+  showValidation(input, isValid, 'Format: 01-01-00123 (e.g., 01-01-00123)');
+  return isValid;
 }
 
 function validatePhone(input) {
-    const value = input.value.trim();
-    if (!value) {
-        clearValidation(input);
-        return true;
-    }
-    
-    const phoneRegex = /^(?:\+233|0)[235]\d{8}$/;
-    const isValid = phoneRegex.test(value.replace(/\s/g, ''));
-    
-    showValidation(input, isValid, 'Format: 0201234567 or +233201234567');
-    return isValid;
+  const value = input.value.trim();
+  if (!value) {
+    clearValidation(input);
+    return true;
+  }
+
+  // Accepts optional +977 or leading 0, then Nepal mobile prefixes 96/97/98 and 8 more digits
+  const clean = value.replace(/\s/g, '');
+  const phoneRegex = /^(?:\+977|0)?(96|97|98)\d{8}$/;
+  const isValid = phoneRegex.test(clean);
+
+  showValidation(input, isValid, 'Format: 97XXXXXXXX or +97797XXXXXXXX');
+  return isValid;
 }
 
 function validateDate(input) {

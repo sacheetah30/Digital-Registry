@@ -2,21 +2,21 @@ const express = require('express');
 const db = require('../database/database');
 
 // Try to import validation, fallback to simple validation
-let ghanaValidation;
+let nepalValidation;
 try {
-  ghanaValidation = require('../utils/validation');
+  nepalValidation = require('../utils/validation');
   console.log('Using main validation module');
 } catch (error) {
   console.log('Main validation failed, using simple validation:', error.message);
-  ghanaValidation = require('../utils/simpleValidation');
+  nepalValidation = require('../utils/simpleValidation');
 }
 
 const router = express.Router();
 
 // Add debug logging to check if validation functions exist
 console.log('Validation functions available:', {
-  validateBirthRegistration: typeof ghanaValidation.validateBirthRegistration,
-  validateDeathRegistration: typeof ghanaValidation.validateDeathRegistration
+  validateBirthRegistration: typeof nepalValidation.validateBirthRegistration,
+  validateDeathRegistration: typeof nepalValidation.validateDeathRegistration
 });
 
 // ... rest of your API code
@@ -26,7 +26,7 @@ function generateRegistrationNumber(type) {
   const prefix = type === 'birth' ? 'BR' : 'DR';
   const timestamp = Date.now().toString().slice(-6);
   const random = Math.random().toString(36).substr(2, 4).toUpperCase();
-  return `${prefix}GH${timestamp}${random}`;
+  return `${prefix}NP${timestamp}${random}`;
 }
 
 // Birth registration endpoint with validation
@@ -35,11 +35,11 @@ router.post('/births', (req, res) => {
     console.log('Received birth registration data:', req.body);
     
     // Validate the birth registration data
-    if (!ghanaValidation.validateBirthRegistration) {
+    if (!nepalValidation.validateBirthRegistration) {
       throw new Error('validateBirthRegistration function not found');
     }
-    
-    const validation = ghanaValidation.validateBirthRegistration(req.body);
+
+    const validation = nepalValidation.validateBirthRegistration(req.body);
     
     if (!validation.isValid) {
       return res.status(400).json({ 
@@ -95,7 +95,7 @@ router.post('/births', (req, res) => {
 router.post('/deaths', (req, res) => {
   try {
     // Validate the death registration data
-    const validation = ghanaValidation.validateDeathRegistration(req.body);
+    const validation = nepalValidation.validateDeathRegistration(req.body);
     
     if (!validation.isValid) {
       return res.status(400).json({ 

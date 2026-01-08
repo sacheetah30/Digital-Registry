@@ -22,7 +22,7 @@ app.use(express.static('public', {
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(session({
-    secret: process.env.SESSION_SECRET || 'ghana-registry-prod-secret-2024',
+    secret: process.env.SESSION_SECRET || 'nepal-registry-prod-secret-2026',
     resave: false,
     saveUninitialized: false,
     cookie: { 
@@ -62,7 +62,7 @@ app.use((req, res) => {
 
 // Start server
 app.listen(PORT, () => {
-    console.log(`🚀 Ghana Digital Registry running on port ${PORT}`);
+    console.log(`🚀 Nepal Digital Registry running on port ${PORT}`);
     console.log(`🌐 Environment: ${process.env.NODE_ENV || 'development'}`);
     console.log(`📊 Database: SQLite`);
     console.log(`🔒 Security: Enabled`);

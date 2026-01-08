@@ -350,8 +350,8 @@ input.invalid {
     margin-top: 0.25rem;
 }
 
-/* Ghana-specific form improvements */
-.ghana-format-hint {
+/* Nepal-specific form improvements */
+.nepal-format-hint {
     background: #f0f8f0;
     border-left: 4px solid #006B3F;
     padding: 0.5rem;

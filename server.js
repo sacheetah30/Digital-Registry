@@ -4,44 +4,49 @@ const path = require('path');
 const db = require('./database/database');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3000; // Default to 3000 for local dev
 
-// Middleware
-app.use(express.static('public'));
+// Middleware - FIXED ORDER
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(session({
-  secret: 'ghana-registry-secret-2024',
+  secret: 'nepal-registry-secret-2026', // Nepal secret
   resave: false,
   saveUninitialized: true,
-  cookie: { secure: false } // set to true if using HTTPS
+  cookie: { secure: false }
 }));
 
-// Middleware
-app.use(express.json());
+// ✅ CRITICAL: Serve YOUR edited HTML files FIRST
+app.use(express.static('public', { 
+  index: 'index.html', // Serve index.html on /
+  setHeaders: (res, path) => {
+    if (path.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache');
+  }
+}));
 
-// Basic route
+// ✅ Serve index.html for root route (your Nepal edits!)
 app.get('/', (req, res) => {
-  res.json({ 
-    message: 'Ghana Birth and Death Registry API is running!',
-    status: 'OK'
-  });
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 // Health check
 app.get('/health', (req, res) => {
-  res.status(200).json({ status: 'Healthy' });
+  res.status(200).json({ status: 'Healthy - Nepal Registry' });
 });
 
-// Routes
-app.use('/', require('./routes/main'));
+// API Routes (AFTER static files)
 app.use('/api', require('./routes/api'));
 app.use('/auth', require('./routes/auth'));
 app.use('/certificates', require('./routes/certificates'));
 
-// Start server - CRITICAL FOR RAILWAY
+// 404 for unmatched routes
+app.use('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+// Start server
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-  console.log(`📍 Environment: ${process.env.NODE_ENV || 'development'}`);
-  console.log(`System started successfully! Open your browser and visit the URL above.`);
+  console.log(`Nepal Registry running on port ${PORT}`);
+  console.log(` http://localhost:${PORT}`);
+ 
 });

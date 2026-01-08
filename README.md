@@ -1,6 +1,6 @@
-# 🇬🇭 Ghana Digital Registry
+# 🇳🇵 Nepal Digital Registry
 
-A modern, secure, and efficient digital system for birth and death registration in Ghana.
+A modern, secure, and efficient digital system for birth and death registration in Nepal.
 
 ## 🚀 Features
 
@@ -9,7 +9,7 @@ A modern, secure, and efficient digital system for birth and death registration 
 - **Offline Support**: Works without internet connection
 - **Advanced Search**: Powerful search and filtering capabilities
 - **Admin Dashboard**: Comprehensive administration tools
-- **Security**: Compliant with Ghana data protection regulations
+- **Security**: Compliant with Nepal data protection requirements
 
 ## 🛠 Technology Stack
 
@@ -23,7 +23,7 @@ A modern, secure, and efficient digital system for birth and death registration 
 ## 📦 Installation
 
 ```bash
-git clone https://github.com/yourusername/ghana-digital-registry
-cd ghana-digital-registry
+git clone https://github.com/yourusername/nepal-digital-registry
+cd nepal-digital-registry
 npm install
 npm run dev
